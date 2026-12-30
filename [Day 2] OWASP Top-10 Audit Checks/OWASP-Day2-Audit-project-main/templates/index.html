@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OWASP Day 2 Audit Demo</title>
+</head>
+<body>
+  <h1>OWASP Day 2 – Secure Input Demo</h1>
+  <p>Enter a username to look up a sample user.</p>
+  <form id="lookup-form">
+    <label for="username">Username</label>
+    <input id="username" name="username" maxlength="60">
+    <button type="submit">Check user</button>
+  </form>
+  <p id="message" role="status" aria-live="polite"></p>
+  <script>
+    const form = document.getElementById("lookup-form");
+    const message = document.getElementById("message");
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const username = document.getElementById("username").value.trim();
+
+      if (!username) {
+        message.textContent = "Username cannot be empty.";
+        return;
+      }
+
+      try {
+        const response = await fetch(`/user?username=${encodeURIComponent(username)}`);
+        const result = await response.json();
+        // textContent prevents interpreting returned text as HTML.
+        message.textContent = response.ok
+          ? `User found: ${result.username} (ID: ${result.id})`
+          : result.error;
+      } catch {
+        message.textContent = "Unable to contact the server. Please try again.";
+      }
+    });
+  </script>
+</body>
+</html>

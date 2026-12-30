@@ -1,0 +1,8 @@
+Save your own Wireshark screenshots in this folder.
+
+Suggested filenames:
+- 01-http-review.png
+- 02-arp-review.png
+- 03-dns-review.png
+
+Screenshots should show the display filter and relevant packet details. Redact credentials, tokens, cookies, and personal information.
