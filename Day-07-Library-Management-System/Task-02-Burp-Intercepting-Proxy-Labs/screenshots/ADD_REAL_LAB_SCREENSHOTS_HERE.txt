@@ -1,0 +1,1 @@
+Add genuine screenshots from your own local Burp lab here. Suggested: proxy listener, intercepted request, Repeater request, response, and test evidence.

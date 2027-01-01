@@ -1,0 +1,10 @@
+# Example ~/.ssh/config client profile.
+Host library-admin
+    HostName library-server.example.net
+    User adminuser
+    Port 22
+    IdentityFile ~/.ssh/id_ed25519_library_admin
+    IdentitiesOnly yes
+    PreferredAuthentications publickey
+    ServerAliveInterval 60
+    ServerAliveCountMax 3

@@ -1,0 +1,4 @@
+{
+  "file_to_verify": "sample-library-record.txt",
+  "expected_sha256": "REPLACE_WITH_64_CHARACTER_SHA256_HEX"
+}
