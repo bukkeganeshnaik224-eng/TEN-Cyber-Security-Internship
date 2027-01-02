@@ -122,3 +122,35 @@ python3 scripts/measure.py --label "pytest" -- python -m pytest -q
 
 ## Submission
 Add your own screenshots and actual Nmap output under `evidence/`, then update the timing table before uploading. This package does not claim that scans or VM setup have already been performed.
+
+## Performance Measurement – Day 9
+
+The execution time of the automated test suite was measured using
+`scripts/measure.py` and Python's high-resolution performance timer.
+
+| Metric | Result |
+|---|---:|
+| Activity | Day 9 Pytest Test Suite |
+| Date | 2027-01-02 |
+| Total command execution time | 2.34 seconds |
+| Pytest execution time | 0.54 seconds |
+| Tests collected | 11 |
+| Tests passed | 11 |
+| Tests failed | 0 |
+| Exit code | 0 |
+
+**Result:** All 11 automated tests passed successfully.
+
+### Flask Health API Performance
+
+Measured using the local Flask health endpoint.
+
+| Metric | Result |
+|---|---:|
+| Endpoint | GET /health |
+| HTTP Status | 200 OK |
+| Response | Healthy |
+| Total command execution time | 0.98 seconds |
+| Exit code | 0 |
+
+**Result:** The Flask health endpoint responded successfully.
