@@ -13,11 +13,11 @@ Create two VMs in VirtualBox or VMware:
 
 Example lab IPs (adjust to your host-only subnet):
 - Kali: `192.168.56.10`
-- Ubuntu target: `192.168.56.20`
+- Ubuntu target: `TARGET_IP`
 
 From Kali, verify the target:
 ```bash
-ping -c 2 192.168.56.20
+ping -c 2 TARGET_IP
 ```
 
 ## 2. Start the target application
@@ -35,7 +35,7 @@ curl -i http://127.0.0.1:5000/health
 ```
 Confirm from Kali, replacing the sample IP if needed:
 ```bash
-curl -i http://192.168.56.20:5000/health
+curl -i http://TARGET_IP:5000/health
 ```
 
 ## 3. Task 1 – Offensive Virtual Lab Environment
@@ -47,27 +47,27 @@ curl -i http://192.168.56.20:5000/health
 6. Take a clean VM snapshot before testing.
 
 ## 4. Task 2 – Nmap Host Reconnaissance
-Run only against your isolated target VM IP. Replace `192.168.56.20` if necessary.
+Run only against your isolated target VM IP. Replace `TARGET_IP` if necessary.
 
 ### Host discovery
 ```bash
-nmap -sn 192.168.56.20 -oN evidence/host-discovery.txt
+nmap -sn TARGET_IP -oN results/host-discovery.txt
 ```
 ### Port-state mapping
 ```bash
-sudo nmap -sS -Pn --top-ports 100 192.168.56.20 -oN evidence/ports.txt
+sudo nmap -sS -Pn --top-ports 100 TARGET_IP -oN results/ports.txt
 ```
 ### Service/version detection
 ```bash
-nmap -sV -Pn -p 5000 192.168.56.20 -oN evidence/services.txt
+nmap -sV -Pn -p 5000 TARGET_IP -oN results/services.txt
 ```
 ### OS fingerprinting
 ```bash
-sudo nmap -O -Pn 192.168.56.20 -oN evidence/os-detection.txt
+sudo nmap -O -Pn TARGET_IP -oN results/os-detection.txt
 ```
 ### Optional combined scan
 ```bash
-sudo nmap -sS -sV -O -Pn --top-ports 100 192.168.56.20 -oN evidence/combined.txt
+sudo nmap -sS -sV -O -Pn --top-ports 100 TARGET_IP -oN results/combined.txt
 ```
 OS detection may be inconclusive in virtualized environments. Record the real output; do not invent a result.
 
