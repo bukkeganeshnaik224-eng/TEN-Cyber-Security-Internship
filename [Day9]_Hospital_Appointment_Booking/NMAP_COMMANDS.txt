@@ -1,0 +1,9 @@
+Run only from your isolated Kali tester VM. Replace the sample IP with your target VM's lab IP.
+
+nmap -sn 192.168.56.20 -oN evidence/host-discovery.txt
+sudo nmap -sS -Pn --top-ports 100 192.168.56.20 -oN evidence/ports.txt
+nmap -sV -Pn -p 5000 192.168.56.20 -oN evidence/services.txt
+sudo nmap -O -Pn 192.168.56.20 -oN evidence/os-detection.txt
+sudo nmap -sS -sV -O -Pn --top-ports 100 192.168.56.20 -oN evidence/combined.txt
+
+Do not scan public IPs or systems without explicit authorization.

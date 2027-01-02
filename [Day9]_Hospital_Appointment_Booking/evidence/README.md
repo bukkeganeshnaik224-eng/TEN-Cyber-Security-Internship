@@ -1,0 +1,1 @@
+Save your own screenshots and command outputs here: VM network settings, target health response, pytest output, host-discovery.txt, ports.txt, services.txt, os-detection.txt, combined.txt. Do not include real patient information or credentials.
